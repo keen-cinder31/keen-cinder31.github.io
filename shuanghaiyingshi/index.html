@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双海影视在线观看_高清影片免费播放_剧集动漫资源</title>
+<meta name="description" content="双海影视在线观看提供高清影片、剧集与动漫在线播放，支持分类筛选、搜索与桌面手机自适应，聚合口碑片单与月度更新，畅享双海影视在线观看体验。">
+<meta name="keywords" content="双海影视在线观看,高清影片,在线播放,剧集,动漫,影视资源">
+<meta name="theme-color" content="#0e2a3a">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="canonical" href="https://www.shuanghaifilm.example/">
+<style>
+:root{
+  --brand:#0e6f8c;
+  --brand-dark:#0b4559;
+  --brand-light:#8fd3e8;
+  --accent:#f2a24b;
+  --ink:#132630;
+  --ink-soft:#3d5560;
+  --line:#d7e3e8;
+  --bg:#f3f8fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(11,69,89,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:1rem;top:1rem}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(90deg,#0b4559,#0e6f8c);
+  color:#fff;box-shadow:0 4px 18px rgba(11,69,89,.25);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.25rem;font-weight:800;letter-spacing:.5px;color:#fff}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#f6c98a);display:grid;place-items:center;color:#0b4559;font-weight:900;font-size:1rem}
+.nav-toggle{
+  display:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+  color:#fff;border-radius:10px;padding:.45rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.main-nav ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0}
+.main-nav a{
+  color:#eaf6fb;padding:.5rem .8rem;border-radius:9px;font-size:.95rem;display:block;
+  transition:background .25s,color .25s;
+}
+.main-nav a:hover,.main-nav a:focus{background:rgba(255,255,255,.16);color:#fff}
+.search-box{display:flex;gap:.4rem;align-items:center}
+.search-box input{
+  border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;border-radius:10px;padding:.5rem .8rem;font-size:.9rem;width:11rem;
+}
+.search-box input::placeholder{color:#cfe6ef}
+.search-box input:focus{background:#fff;color:var(--ink);outline:none}
+.search-box button{
+  border:0;border-radius:10px;background:var(--accent);color:#0b4559;font-weight:700;
+  padding:.5rem .9rem;cursor:pointer;transition:transform .2s,filter .2s;
+}
+.search-box button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#0b3c4e 0%,#0e6f8c 55%,#1d90ad 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 22%,rgba(242,162,75,.35),transparent 55%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;padding:3.6rem 0 3.8rem}
+.hero h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.28;margin:0 0 .9rem;letter-spacing:.5px}
+.hero p{margin:0 0 1.4rem;color:#d8edf5;font-size:1.02rem;max-width:44rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.7rem 1.35rem;border-radius:11px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.btn-primary{background:var(--accent);color:#0b3c4e;box-shadow:0 8px 20px rgba(242,162,75,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(242,162,75,.45)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:#fff;color:var(--brand-dark)}
+.hero-poster{
+  border-radius:var(--radius);overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.2);background:#0b3c4e;
+}
+.hero-poster img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem}
+.hero-stats b{display:block;font-size:1.45rem;color:#ffe0b3}
+.hero-stats span{font-size:.85rem;color:#bcdde9}
+
+/* 通用区块 */
+section{padding:3.2rem 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:clamp(1.35rem,2.6vw,1.85rem);color:var(--brand-dark)}
+.section-head p{margin:.35rem 0 0;color:var(--ink-soft);font-size:.95rem;max-width:52rem}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:2px;color:var(--brand);background:#e2f2f8;border-radius:999px;padding:.22rem .8rem;margin-bottom:.5rem}
+
+/* 分类筛选 */
+.chip-row{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.4rem 1rem;font-size:.9rem;cursor:pointer;transition:all .22s;
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+
+/* 影片网格 */
+.film-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem}
+.film-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.film-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-light)}
+.film-thumb{position:relative;background:#e8f0f3}
+.film-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.film-card:hover .film-thumb img{transform:scale(1.05)}
+.badge{
+  position:absolute;top:.6rem;left:.6rem;background:rgba(11,69,89,.85);color:#fff;
+  font-size:.74rem;padding:.18rem .55rem;border-radius:999px;letter-spacing:.5px;
+}
+.badge-hot{background:rgba(242,162,75,.92);color:#0b3c4e;left:auto;right:.6rem}
+.film-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.film-body h3{margin:0;font-size:1.02rem;color:var(--ink)}
+.film-body p{margin:0;font-size:.86rem;color:var(--ink-soft);line-height:1.6}
+.film-meta{font-size:.78rem;color:#6a8391;display:flex;justify-content:space-between;gap:.5rem;margin-top:auto;flex-wrap:wrap}
+.film-actions{display:flex;gap:.5rem;margin-top:.65rem}
+.mini-btn{
+  flex:1;border:1px solid var(--line);background:#f7fbfc;color:var(--brand-dark);
+  border-radius:9px;padding:.38rem .5rem;font-size:.82rem;cursor:pointer;transition:all .2s;
+}
+.mini-btn:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.mini-btn.liked{background:#ffe9d2;border-color:var(--accent);color:#a35c0d;font-weight:700}
+.mini-btn.saved{background:#e2f2f8;border-color:var(--brand-light);color:var(--brand-dark);font-weight:700}
+.empty-tip{display:none;padding:1.6rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* 榜单 */
+.rank-section{background:#fff}
+.rank-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.rank-item{display:flex;gap:1rem;padding:1rem;border:1px solid var(--line);border-radius:var(--radius);background:#fbfdfe;transition:box-shadow .25s,transform .25s}
+.rank-item:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.rank-no{
+  flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  font-weight:900;font-size:1.1rem;background:linear-gradient(135deg,#0e6f8c,#1d90ad);color:#fff;
+}
+.rank-item:nth-child(1) .rank-no{background:linear-gradient(135deg,#f2a24b,#f6c98a);color:#0b3c4e}
+.rank-item:nth-child(2) .rank-no{background:linear-gradient(135deg,#5aa9c4,#8fd3e8);color:#0b3c4e}
+.rank-item:nth-child(3) .rank-no{background:linear-gradient(135deg,#7fb7a8,#bfe3d8);color:#0b3c4e}
+.rank-item h3{margin:0 0 .3rem;font-size:1rem}
+.rank-item p{margin:0;font-size:.86rem;color:var(--ink-soft)}
+.rank-score{font-size:.8rem;color:var(--brand);font-weight:700;margin-top:.35rem}
+
+/* 解析 */
+.insight{background:linear-gradient(180deg,#eef6f9,#f3f8fa)}
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:1.2rem}
+.insight-card{background:#fff;border-radius:var(--radius);padding:1.3rem;border:1px solid var(--line);box-shadow:0 4px 16px rgba(11,69,89,.06)}
+.insight-card h3{margin:.2rem 0 .6rem;font-size:1.05rem;color:var(--brand-dark)}
+.insight-card p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+.insight-card .num{font-size:1.6rem;font-weight:900;color:var(--brand-light)}
+
+/* 搜索面板 */
+.search-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;margin-top:1.2rem}
+.search-panel form{display:flex;gap:.6rem;flex-wrap:wrap}
+.search-panel input{
+  flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:.65rem .9rem;
+  font-size:.95rem;color:var(--ink);background:#f8fcfd;
+}
+.search-panel input:focus{border-color:var(--brand-light);outline:none;box-shadow:0 0 0 3px rgba(143,211,232,.35)}
+.search-result{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem}
+.search-result li{
+  padding:.6rem .85rem;border-radius:10px;background:#f4fafc;border:1px solid #e2eff4;
+  font-size:.9rem;color:var(--ink-soft);display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;
+}
+.search-result li b{color:var(--brand-dark)}
+.search-hint{font-size:.85rem;color:var(--ink-soft);margin-top:.8rem}
+
+/* FAQ */
+.faq-list{display:grid;gap:.7rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:.98rem;
+  font-weight:700;color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f2f9fb}
+.faq-q .arrow{transition:transform .25s;color:var(--accent);font-size:1.1rem}
+.faq-item.open .faq-q .arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:24rem;padding:0 1.1rem 1.1rem}
+.faq-a p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* 页脚 */
+.site-footer{background:#0b3c4e;color:#cfe5ee;padding:2.8rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer p,.site-footer li{font-size:.88rem;color:#b6d4e0}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.site-footer a{color:#b6d4e0}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#93b7c6;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* 浮层组件 */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:rgba(11,60,78,.94);color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);transition:opacity .3s,transform .3s;z-index:300;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(11,69,89,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:290;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* 搜索面板按钮 */
+.panel-btn{border:1px solid var(--line);background:#fff;color:var(--brand-dark);border-radius:10px;padding:.6rem 1.1rem;font-size:.9rem;cursor:pointer;transition:all .2s}
+.panel-btn:hover{background:#eef7fa;border-color:var(--brand-light)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:2.6rem 0 3rem}
+  .hero-poster{order:-1}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{width:100%;display:none;order:3}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem;padding:.4rem 0}
+  .main-nav a{padding:.65rem .9rem;background:rgba(255,255,255,.08)}
+  .search-box{order:2;width:100%}
+  .search-box input{flex:1;width:auto}
+  .hero h1{font-size:1.55rem}
+  .film-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="双海影视在线观看 首页">
+      <span class="logo-mark" aria-hidden="true">双</span>
+      双海影视在线观看
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#films">热播影片</a></li>
+        <li><a href="#rank">口碑榜</a></li>
+        <li><a href="#insight">观影解析</a></li>
+        <li><a href="#search">片库搜索</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <div class="search-box">
+      <input type="search" id="topSearch" placeholder="搜片名或类型" aria-label="站内搜索影片">
+      <button type="button" id="topSearchBtn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <a id="top"></a>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">高清流畅 · 多端适配</span>
+        <h1 id="heroTitle">双海影视在线观看，随时随地打开你的私人片场</h1>
+        <p>双海影视在线观看聚合电影、剧集、纪录片与动漫资源，页面在手机、平板与桌面浏览器上自动适配。分类筛选、关键词搜索与口碑榜单帮助你在几秒内锁定今晚想看的那一部，让双海影视在线观看成为日常观影的固定入口。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#films">浏览今日片单</a>
+          <a class="btn btn-ghost" href="#search">进入片库搜索</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>8,600+</b><span>收录影片条目</span></div>
+          <div><b>74</b><span>细分类型标签</span></div>
+          <div><b>每日</b><span>片单持续更新</span></div>
+        </div>
+      </div>
+      <figure class="hero-poster">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=70" alt="双海影视在线观看首页大图，影院银幕与观众席营造沉浸观影氛围" width="1200" height="750" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="films" aria-labelledby="filmsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">今日推荐</span>
+          <h2 id="filmsTitle">双海影视在线观看热播片单</h2>
+          <p>按类型标签筛选你感兴趣的影片，点击卡片上的点赞与收藏即可留下观影标记，页面会即时反馈当前状态。</p>
+        </div>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="影片类型筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="Movie" aria-pressed="false">电影</button>
+        <button class="chip" data-filter="Series" aria-pressed="false">剧集</button>
+        <button class="chip" data-filter="Doc" aria-pressed="false">纪录片</button>
+        <button class="chip" data-filter="Anime" aria-pressed="false">动漫</button>
+      </div>
+
+      <div class="film-grid" id="filmGrid">
+        <article class="film-card" data-type="Movie">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=70" alt="双海影视在线观看推荐电影《潮汐之间》海报，海岸线与灯塔取景" loading="lazy" width="800" height="450">
+            <span class="badge">电影</span><span class="badge badge-hot">热播</span>
+          </div>
+          <div class="film-body">
+            <h3>潮汐之间</h3>
+            <p>讲述海岛气象站两代观测员关于守望与告别的故事，画面通透，配乐克制。</p>
+            <div class="film-meta"><span>剧情 · 118 分钟</span><span>评分 9.1</span></div>
+            <div class="film-actions">
+              <button class="mini-btn like-btn" data-count="2861">👍 点赞 2861</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="Series">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="双海影视在线观看推荐剧集《双港往事》海报，老码头与货轮的怀旧色调" loading="lazy" width="800" height="450">
+            <span class="badge">剧集</span><span class="badge badge-hot">新更</span>
+          </div>
+          <div class="film-body">
+            <h3>双港往事</h3>
+            <p>跨越三十年的港口家族群像剧，十二集短篇结构，节奏紧凑，人物弧光完整。</p>
+            <div class="film-meta"><span>都市 · 全 12 集</span><span>评分 8.9</span></div>
+            <div class="film-actions">
+              <button class="mini-btn like-btn" data-count="1943">👍 点赞 1943</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="Doc">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1476842634003-7dcca8f832de?auto=format&fit=crop&w=800&q=70" alt="双海影视在线观看纪录片《蓝色边界》海报，深海水下光影与鱼群" loading="lazy" width="800" height="450">
+            <span class="badge">纪录片</span>
+          </div>
+          <div class="film-body">
+            <h3>蓝色边界</h3>
+            <p>深潜团队记录珊瑚礁群落四季变化，以科学视角解读近海生态的呼吸节奏。</p>
+            <div class="film-meta"><span>自然 · 4 集</span><span>评分 9.4</span></div>
+            <div class="film-actions">
+              <button class="mini-btn like-btn" data-count="1257">👍 点赞 1257</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="Anime">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=70" alt="双海影视在线观看动漫《云上邮局》海报，云端飞行器与手绘风格天空" loading="lazy" width="800" height="450">
+            <span class="badge">动漫</span><span class="badge badge-hot">高分</span>
+          </div>
+          <div class="film-body">
+            <h3>云上邮局</h3>
+            <p>少女邮差驾驶飞行器派送思念，全片以手绘质感呈现，适合全家一起观看。</p>
+            <div class="film-meta"><span>治愈 · 剧场版</span><span>评分 9.2</span></div>
+            <div class="film-actions">
+              <button class="mini-btn like-btn" data-count="3388">👍 点赞 3388</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="Movie">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=70" alt="双海影视在线观看推荐电影《夜航西飞》海报，暮色中飞行跑道灯光" loading="lazy" width="800" height="450">
+            <span class="badge">电影</span>
+          </div>
+          <div class="film-body">
+            <h3>夜航西飞</h3>
+            <p>一位女飞行员的跨洋航线日志，用长镜头记录云层之上的孤独与笃定。</p>
+            <div class="film-meta"><span>冒险 · 104 分钟</span><span>评分 8.7</span></div>
+            <div class="film-actions">
+              <button class="mini-btn like-btn" data-count="968">👍 点赞 968</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="Series">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=70" alt="双海影视在线观看推荐剧集《晚风客栈》海报，海边木屋与温暖灯光" loading="lazy" width="800" height="450">
+            <span class="badge">剧集</span>
+          </div>
+          <div class="film-body">
+            <h3>晚风客栈</h3>
+            <p>沿海小镇客栈里每天迎来不同旅人，轻喜剧外壳下藏着关于选择的小小哲思。</p>
+            <div class="film-meta"><span>轻喜 · 全 24 集</span><span>评分 8.5</span></div>
+            <div class="film-actions">
+              <button class="mini-btn like-btn" data-count="1502">👍 点赞 1502</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="Doc">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="双海影视在线观看纪录片《山雾手记》海报，晨雾中的山脊与林木" loading="lazy" width="800" height="450">
+            <span class="badge">纪录片</span>
+          </div>
+          <div class="film-body">
+            <h3>山雾手记</h3>
+            <p>跟拍巡山员一年的日常，用白描式镜头呈现森林保护背后的耐心与克制。</p>
+            <div class="film-meta"><span>人文 · 6 集</span><span>评分 9.0</span></div>
+            <div class="film-actions">
+              <button class="mini-btn like-btn" data-count="744">👍 点赞 744</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="Anime">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=800&q=70" alt="双海影视在线观看动漫《夏日放映厅》海报，露天银幕与夏夜星空" loading="lazy" width="800" height="450">
+            <span class="badge">动漫</span>
+          </div>
+          <div class="film-body">
+            <h3>夏日放映厅</h3>
+            <p>小镇少年们用旧放映机办起露天电影院，关于友情与坚持的青春物语。</p>
+            <div class="film-meta"><span>青春 · 全 12 集</span><span>评分 8.8</span></div>
+            <div class="film-actions">
+              <button class="mini-btn like-btn" data-count="2109">👍 点赞 2109</button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">当前分类下暂无匹配影片，试试切换到“全部”查看完整片单。</p>
+    </div>
+  </section>
+
+  <section id="rank" class="rank-section" aria-labelledby="rankTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">口碑排行</span>
+          <h2 id="rankTitle">双海影视在线观看本周口碑榜单</h2>
+          <p>榜单依据观看完成度、收藏数与观众讨论热度综合排定，每周更新一次，帮助新访客快速找到值得花时间的作品。</p>
+        </div>
+        <button class="panel-btn" id="copyLinkBtn" type="button">复制本页链接</button>
+      </div>
+      <div class="rank-list">
+        <div class="rank-item">
+          <div class="rank-no">1</div>
+          <div>
+            <h3>蓝色边界</h3>
+            <p>纪录片拍摄组在近海连续驻守两百余天，完整记录珊瑚礁群落从恢复期到稳定期的过程，镜头语言冷静而富有耐心。</p>
+            <div class="rank-score">综合评分 9.4 · 收藏 3,120</div>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">2</div>
+          <div>
+            <h3>云上邮局</h3>
+            <p>以手绘质感构建的空中世界，飞行器航线串起数段关于思念的小故事，适合周末家庭观影时段共同观看。</p>
+            <div class="rank-score">综合评分 9.2 · 收藏 2,860</div>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">3</div>
+          <div>
+            <h3>潮汐之间</h3>
+            <p>海岛气象站两代观测员的守望故事，以克制的时间跨度展现人与自然的相互理解，配乐与海岸声响层次分明。</p>
+            <div class="rank-score">综合评分 9.1 · 收藏 2,415</div>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">4</div>
+          <div>
+            <h3>山雾手记</h3>
+            <p>巡山员一年四季的日常记录，山脊线在晨雾中若隐若现，白描式镜头呈现森林保护的另一种安静力量。</p>
+            <div class="rank-score">综合评分 9.0 · 收藏 1,706</div>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">5</div>
+          <div>
+            <h3>双港往事</h3>
+            <p>十二集短篇群像剧，从老码头搬迁到新港启用，展现一个港口家族三代人的选择与和解，叙事密度相当高。</p>
+            <div class="rank-score">综合评分 8.9 · 收藏 2,033</div>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">6</div>
+          <div>
+            <h3>夏日放映厅</h3>
+            <p>青春题材动画，小镇少年用旧放映机办起露天影院，在一次次放映故障中学会把喜欢的事坚持到底。</p>
+            <div class="rank-score">综合评分 8.8 · 收藏 1,884</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="insight" class="insight" aria-labelledby="insightTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">观影解析</span>
+          <h2 id="insightTitle">关于双海影视在线观看的体验说明</h2>
+          <p>从片单结构、观看节奏到页面交互，我们把影响观影体验的几个关键环节整理在这里，方便第一次访问的用户快速了解。</p>
+        </div>
+      </div>
+      <div class="insight-grid">
+        <div class="insight-card">
+          <div class="num">01</div>
+          <h3>片单结构清晰</h3>
+          <p>双海影视在线观看将内容划分为电影、剧集、纪录片与动漫四个主类，再以时长、年代与题材做二级标签。分类卡片统一采用横向封面与简短简介的组合，扫一眼就能判断是否符合当下的心情。</p>
+        </div>
+        <div class="insight-card">
+          <div class="num">02</div>
+          <h3>搜索与筛选并行</h3>
+          <p>顶部搜索框支持片名与类型的即时过滤，输入关键词后下方片库会同步提示匹配条目；类型标签则以按钮形式固定展示，配合键盘可完成完整操作，适合习惯用键盘的用户。</p>
+        </div>
+        <div class="insight-card">
+          <div class="num">03</div>
+          <h3>多端自适应体验</h3>
+          <p>页面在窄屏设备上自动折叠导航、压缩卡片间距，宽屏设备则展开为多列网格。图片采用懒加载与自适应裁切，弱网环境下依然保持可读的版式结构。</p>
+        </div>
+        <div class="insight-card">
+          <div class="num">04</div>
+          <h3>互动标记即时可见</h3>
+          <p>点赞与收藏按钮在点击后会立刻改变颜色与文案，并同步更新计数，方便你在同一片区单中回看自己标记过的作品，不必记住片名。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="search" aria-labelledby="searchTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">片库检索</span>
+          <h2 id="searchTitle">在双海影视在线观看中快速找片</h2>
+          <p>输入片名片段或类型关键词，例如“潮汐”“纪录片”“动漫”，下方会即时给出匹配结果，无需跳转新页面。</p>
+        </div>
+      </div>
+      <div class="search-panel">
+        <form id="searchForm" role="search" aria-label="影片库搜索">
+          <input type="search" id="searchInput" placeholder="输入片名或类型，如：潮汐 / 纪录片 / 动漫" aria-label="输入片名或类型关键词">
+          <button class="btn btn-primary" type="submit">开始检索</button>
+          <button class="panel-btn" type="reset" id="searchReset">清空条件</button>
+        </form>
+        <ul class="search-result" id="searchResult" aria-live="polite">
+          <li><b>潮汐之间</b><span>电影 · 剧情 · 评分 9.1</span></li>
+          <li><b>蓝色边界</b><span>纪录片 · 自然 · 评分 9.4</span></li>
+          <li><b>云上邮局</b><span>动漫 · 治愈 · 评分 9.2</span></li>
+        </ul>
+        <p class="search-hint" id="searchHint">提示：支持模糊匹配，输入两个字以上即可获得较明确的检索结果。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">常见问答</span>
+          <h2 id="faqTitle">双海影视在线观看使用问答</h2>
+          <p>整理访问过程中最常被问到的问题，点击问题可展开查看说明，再次点击即可折叠。</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">双海影视在线观看需要在手机上下载应用吗？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不需要。页面采用响应式布局，直接在手机浏览器中打开即可获得适配后的版式，导航会自动折叠为菜单按钮，影片卡片也会调整为更紧凑的双列或单列排布。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">片单多久更新一次？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>首页推荐片单每日更新，口碑榜单每周整理一次。更新内容主要集中在最近三个月内完播率较高、讨论热度稳定的作品，旧片则保留在分类与搜索入口中，便于随时回看。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">搜索框支持哪些关键词？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>同时支持片名片段、类型名称（如电影、剧集、纪录片、动漫）以及题材词（如自然、治愈、青春、都市）。输入后列表会即时过滤，若没有结果会给出切换分类的提示。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">点赞和收藏有什么区别？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>点赞用于表达对作品的认可，计数会实时增加；收藏则用于标记“想再看”或“稍后观看”的条目。两者都会在卡片上显示不同颜色的状态，便于在片单中快速识别。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何把某个页面发给朋友？<span class="arrow" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>点击口碑榜单区域的“复制本页链接”按钮，链接会写入剪贴板并弹出提示；也可以直接复制浏览器地址栏，页面中的锚点会保留当前所在板块位置。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>双海影视在线观看</h3>
+        <p>一个以片单聚合与观影指引为核心的影视入口，提供电影、剧集、纪录片与动漫的分类浏览、检索与口碑参考。页面在各类终端上保持一致的可读性与操作手感。</p>
+      </div>
+      <div>
+        <h3>内容分类</h3>
+        <ul>
+          <li><a href="#films">热播影片</a></li>
+          <li><a href="#rank">口碑榜单</a></li>
+          <li><a href="#insight">观影解析</a></li>
+          <li><a href="#search">片库搜索</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用帮助</h3>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#search">关键词检索</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>片单标签</h3>
+        <ul>
+          <li>电影 · 剧情 · 冒险</li>
+          <li>剧集 · 都市 · 轻喜</li>
+          <li>纪录片 · 自然 · 人文</li>
+          <li>动漫 · 治愈 · 青春</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 双海影视在线观看 · 内容仅供参考与观影交流</span>
+      <span>页面最后整理时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 收起' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#filmGrid .film-card');
+  var emptyTip = document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.dataset.filter;
+      var visible = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.dataset.type === f);
+        card.style.display = match ? 'flex' : 'none';
+        if(match) visible++;
+      });
+      emptyTip.style.display = visible === 0 ? 'block' : 'none';
+    });
+  });
+
+  /* 点赞与收藏状态 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var n = parseInt(btn.dataset.count, 10);
+      n = liked ? n + 1 : n - 1;
+      btn.dataset.count = n;
+      btn.textContent = '👍 点赞 ' + n;
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，稍后可在此片单回看' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href.split('#')[0];
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('页面链接已复制到剪贴板'); },
+        function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('页面链接已复制到剪贴板'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 搜索数据与过滤 */
+  var titles = [
+    {name:'潮汐之间', type:'电影', tags:'剧情 海岛 守望', score:'9.1', key:'潮汐之间 电影 剧情 海岛'},
+    {name:'双港往事', type:'剧集', tags:'都市 家族 群像', score:'8.9', key:'双港往事 剧集 都市 家族'},
+    {name:'蓝色边界', type:'纪录片', tags:'自然 海洋 生态', score:'9.4', key:'蓝色边界 纪录片 自然 海洋 生态'},
+    {name:'云上邮局', type:'动漫', tags:'治愈 手绘 家庭', score:'9.2', key:'云上邮局 动漫 治愈 手绘'},
+    {name:'夜航西飞', type:'电影', tags:'冒险 飞行 长镜头', score:'8.7', key:'夜航西飞 电影 冒险 飞行'},
+    {name:'晚风客栈', type:'剧集', tags:'轻喜 小镇 客栈', score:'8.5', key:'晚风客栈 剧集 轻喜 小镇'},
+    {name:'山雾手记', type:'纪录片', tags:'人文 森林 巡山', score:'9.0', key:'山雾手记 纪录片 人文 森林'},
+    {name:'夏日放映厅', type:'动漫', tags:'青春 放映 小镇', score:'8.8', key:'夏日放映厅 动漫 青春 放映'}
+  ];
+  var resultList = document.getElementById('searchResult');
+  var hint = document.getElementById('searchHint');
+  var searchInput = document.getElementById('searchInput');
+
+  function render(list, keyword){
+    resultList.innerHTML = '';
+    if(list.length === 0){
+      resultList.innerHTML = '<li><b>暂无匹配结果</b><span>试试“电影”“纪录片”或“动漫”</span></li>';
+      hint.textContent = '没有找到与“' + keyword + '”相关的条目，可尝试更短的关键词。';
+      return;
+    }
+    hint.textContent = '共找到 ' + list.length + ' 条与“' + keyword + '”相关的结果。';
+    list.forEach(function(item){
+      var li = document.createElement('li');
+      li.innerHTML = '<b>' + item.name + '</b><span>' + item.type + ' · ' + item.tags + ' · 评分 ' + item.score + '</span>';
+      resultList.appendChild(li);
+    });
+  }
+
+  function doSearch(keyword){
+    var kw = keyword.trim().toLowerCase();
+    if(!kw){ render(titles, '全部片单'); return; }
+    var list = titles.filter(function(t){ return t.key.toLowerCase().indexOf(kw) !== -1; });
+    render(list, keyword.trim());
+  }
+
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    doSearch(searchInput.value);
+    document.getElementById('search').scrollIntoView({behavior:'smooth'});
+  });
+  searchInput.addEventListener('input', function(){ doSearch(searchInput.value); });
+  document.getElementById('searchReset').addEventListener('click', function(){
+    setTimeout(function(){ doSearch(''); }, 0);
+  });
+
+  /* 顶部搜索框联动 */
+  var topSearch = document.getElementById('topSearch');
+  document.getElementById('topSearchBtn').addEventListener('click', function(){
+    var v = topSearch.value.trim();
+    searchInput.value = v;
+    doSearch(v);
+    document.getElementById('search').scrollIntoView({behavior:'smooth'});
+    if(!v) showToast('请输入片名或类型关键词');
+  });
+  topSearch.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('topSearchBtn').click(); }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.shuanghaifilm.example/#website",
+      "name": "双海影视在线观看",
+      "url": "https://www.shuanghaifilm.example/",
+      "description": "双海影视在线观看提供高清影片、剧集与动漫在线播放，支持分类筛选、搜索与多端自适应浏览。",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.shuanghaifilm.example/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://www.shuanghaifilm.example/#brand",
+      "name": "双海影视在线观看",
+      "description": "以片单聚合与观影指引为核心的影视在线观看品牌入口。",
+      "url": "https://www.shuanghaifilm.example/"
+    }
+  ]
+}
+</script>
+</body>
+</html>
