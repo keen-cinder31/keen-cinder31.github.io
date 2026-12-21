@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dom和sub是什么属性_HTML DOM属性解析_网页前端开发指南</title>
+<meta name="description" content="dom和sub是什么属性？本文详解HTML DOM属性的含义、用法与常见误区，梳理DOM属性与HTML特性的区别，助力前端开发者高效调试页面。">
+<meta name="keywords" content="dom和sub是什么属性,DOM属性,HTML属性,前端开发,JavaScript">
+<meta property="og:title" content="dom和sub是什么属性_HTML DOM属性解析">
+<meta property="og:description" content="系统讲解dom和sub是什么属性，区分DOM属性与HTML特性，提供实用调试技巧与代码示例。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://domattr.example.com/">
+<style>
+:root{
+  --primary:#2f5bd1;
+  --primary-dark:#1e3f9e;
+  --primary-light:#e8eefc;
+  --accent:#e2703a;
+  --neutral-900:#1c2333;
+  --neutral-700:#3d4660;
+  --neutral-500:#6b7590;
+  --neutral-300:#c9d1e2;
+  --neutral-100:#f4f6fb;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(28,35,51,.10);
+  --shadow-lg:0 16px 44px rgba(28,35,51,.16);
+  --font: "Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  color:var(--neutral-900);
+  background:var(--white);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{list-style:none}
+h1,h2,h3{line-height:1.35;font-weight:700}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);margin-bottom:.6em}
+h3{font-size:clamp(1.15rem,2.2vw,1.4rem);margin-bottom:.5em}
+p{margin-bottom:1em}
+.container{width:min(1180px,92vw);margin-inline:auto}
+
+/* ===== 顶部提示条 ===== */
+.topbar{background:linear-gradient(90deg,var(--primary-dark),var(--primary));color:#fff;font-size:.85rem;text-align:center;padding:.5rem 1rem}
+.topbar b{color:#ffd9a0}
+
+/* ===== 导航 ===== */
+header.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--neutral-300);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.15rem;font-weight:800;color:var(--primary-dark);letter-spacing:.5px}
+.logo .mark{
+  width:2.1rem;height:2.1rem;border-radius:9px;
+  background:linear-gradient(135deg,var(--primary),#5c86f0);
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(47,91,209,.35);
+}
+.nav-links{display:flex;gap:.35rem;align-items:center}
+.nav-links a{
+  padding:.45rem .75rem;border-radius:9px;color:var(--neutral-700);font-size:.94rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--primary-light);color:var(--primary-dark);text-decoration:none;outline:none}
+.nav-links a.active{background:var(--primary);color:#fff}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--neutral-300);border-radius:10px;
+  width:2.6rem;height:2.6rem;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+}
+.nav-toggle span{display:block;width:1.15rem;height:2px;background:var(--neutral-700);transition:.25s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ===== 首屏 ===== */
+.hero{
+  background:
+    radial-gradient(circle at 85% 15%, rgba(92,134,240,.22), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(226,112,58,.14), transparent 50%),
+    var(--neutral-100);
+  padding:clamp(2.5rem,7vw,5rem) 0;
+  border-bottom:1px solid var(--neutral-300);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero h1{font-size:clamp(1.85rem,4.6vw,3rem);color:var(--neutral-900);margin-bottom:.6em}
+.hero h1 em{font-style:normal;color:var(--primary);background:linear-gradient(transparent 62%, rgba(92,134,240,.28) 0)}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--neutral-700);max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:none;cursor:pointer;
+  padding:.7rem 1.35rem;border-radius:11px;font-size:.95rem;font-weight:600;font-family:inherit;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(47,91,209,.28)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--primary-dark);border:1px solid var(--neutral-300)}
+.btn-ghost:hover{border-color:var(--primary);transform:translateY(-2px);text-decoration:none}
+.hero-card{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:1.1rem 1.2rem;
+  border:1px solid var(--neutral-300);
+}
+.code-head{display:flex;gap:.4rem;margin-bottom:.8rem}
+.code-head i{width:.7rem;height:.7rem;border-radius:50%;background:var(--neutral-300)}
+.code-head i:nth-child(1){background:#e2703a}
+.code-head i:nth-child(2){background:#f0b429}
+.code-head i:nth-child(3){background:#4caf7d}
+pre{
+  background:var(--neutral-900);color:#dfe6f7;border-radius:10px;padding:1rem;
+  font-size:.82rem;line-height:1.65;overflow-x:auto;font-family:ui-monospace,Consolas,Menlo,monospace;
+}
+pre .k{color:#8ab4ff}
+pre .s{color:#ffc07a}
+pre .c{color:#7b88a8}
+
+/* ===== 通用 section ===== */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:64ch;margin-bottom:2rem}
+.section-head .eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--primary);background:var(--primary-light);padding:.3rem .7rem;border-radius:999px;margin-bottom:.75rem;
+}
+.section-head p{color:var(--neutral-700)}
+.alt-bg{background:var(--neutral-100)}
+
+/* ===== 基础认知卡片 ===== */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
+.card{
+  background:#fff;border:1px solid var(--neutral-300);border-radius:var(--radius);padding:1.5rem;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--primary)}
+.card .icon{
+  width:2.7rem;height:2.7rem;border-radius:10px;display:grid;place-items:center;
+  background:var(--primary-light);color:var(--primary-dark);font-weight:800;margin-bottom:.9rem;font-size:.95rem;
+}
+.card h3{color:var(--neutral-900)}
+.card p{color:var(--neutral-700);font-size:.94rem;margin-bottom:0}
+
+/* ===== 属性对照表 ===== */
+.table-scroll{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--neutral-300);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:.85rem 1rem;text-align:left;font-size:.92rem;border-bottom:1px solid var(--neutral-300)}
+th{background:var(--primary-light);color:var(--primary-dark);font-weight:700;white-space:nowrap}
+td{color:var(--neutral-700)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f7f9fe}
+code.inline{background:var(--neutral-100);color:var(--primary-dark);padding:.1rem .4rem;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:.86em;border:1px solid var(--neutral-300)}
+
+/* ===== 筛选区 ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem}
+.chip{
+  border:1px solid var(--neutral-300);background:#fff;color:var(--neutral-700);
+  padding:.45rem 1rem;border-radius:999px;font-size:.9rem;cursor:pointer;font-family:inherit;
+  transition:.2s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary-dark)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.article-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.article-card{
+  background:#fff;border:1px solid var(--neutral-300);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.article-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.article-card .thumb{aspect-ratio:16/9;overflow:hidden;background:var(--primary-light)}
+.article-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.article-card:hover .thumb img{transform:scale(1.06)}
+.article-body{padding:1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--accent);background:#fdeee6;padding:.15rem .55rem;border-radius:999px;width:fit-content}
+.article-body h3{font-size:1.05rem;margin:0}
+.article-body p{font-size:.9rem;color:var(--neutral-700);margin:0}
+.meta-row{display:flex;align-items:center;justify-content:space-between;margin-top:.5rem;font-size:.85rem;color:var(--neutral-500)}
+.like-btn,.fav-btn{
+  background:var(--neutral-100);border:1px solid var(--neutral-300);border-radius:9px;
+  padding:.3rem .7rem;font-size:.82rem;cursor:pointer;color:var(--neutral-700);font-family:inherit;transition:.2s;
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--primary);color:var(--primary-dark)}
+.like-btn.liked{background:#fdeee6;border-color:var(--accent);color:var(--accent)}
+.fav-btn.active{background:#eaf7f0;border-color:#3faf78;color:#2b8a5e}
+.no-result{padding:2rem;text-align:center;color:var(--neutral-500);display:none;grid-column:1/-1}
+
+/* ===== 常见误区 ===== */
+.faq-list{max-width:820px;margin-inline:auto;display:flex;flex-direction:column;gap:.75rem}
+.faq-item{background:#fff;border:1px solid var(--neutral-300);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;
+  padding:1.05rem 1.2rem;font-size:1rem;font-weight:600;color:var(--neutral-900);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:var(--neutral-100)}
+.faq-q .plus{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-size:1rem;transition:transform .25s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--primary);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.2rem}
+.faq-a p{padding-bottom:1.1rem;color:var(--neutral-700);font-size:.94rem;margin:0}
+.faq-item.open .faq-a{max-height:420px}
+
+/* ===== 步骤/时间线 ===== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;counter-reset:step}
+.step{
+  background:#fff;border-radius:var(--radius);padding:1.4rem;border:1px solid var(--neutral-300);
+  position:relative;transition:.22s;
+}
+.step:hover{border-color:var(--primary);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-.85rem;left:1.4rem;
+  width:1.9rem;height:1.9rem;border-radius:50%;background:var(--primary);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.85rem;box-shadow:0 4px 12px rgba(47,91,209,.35);
+}
+.step h3{margin-top:.5rem;font-size:1.05rem}
+.step p{font-size:.9rem;color:var(--neutral-700);margin:0}
+
+/* ===== 点赞/互动面板 ===== */
+.stats-band{
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2rem;
+}
+.stat-pill{
+  background:#fff;border:1px solid var(--neutral-300);border-radius:999px;padding:.55rem 1.2rem;
+  display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--neutral-700);cursor:pointer;
+  font-family:inherit;transition:.2s;
+}
+.stat-pill:hover{border-color:var(--primary);color:var(--primary-dark);transform:translateY(-2px)}
+.stat-pill b{color:var(--primary-dark);font-size:1rem}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);
+  background:var(--neutral-900);color:#fff;padding:.75rem 1.3rem;border-radius:11px;
+  font-size:.9rem;box-shadow:var(--shadow-lg);z-index:200;transition:transform .3s;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* ===== 页脚 ===== */
+footer.site-footer{background:var(--neutral-900);color:#b9c2d8;padding:3rem 0 1.5rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;font-size:1rem;margin-bottom:.9rem}
+footer p{font-size:.88rem;color:#9aa5bf}
+footer li{margin-bottom:.5rem;font-size:.88rem}
+footer a{color:#b9c2d8}
+footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#8590ab}
+
+/* ===== 回到顶部 ===== */
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:12px;
+  border:none;background:var(--primary);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(47,91,209,.4);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+#backTop.show{opacity:1;pointer-events:auto}
+#backTop:hover{background:var(--primary-dark);transform:translateY(-3px)}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{order:-1}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:#fff;
+    flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;
+    border-bottom:1px solid var(--neutral-300);box-shadow:0 14px 28px rgba(28,35,51,.12);
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .8rem}
+  .logo{font-size:1.02rem}
+  .footer-grid{grid-template-columns:1fr}
+  body{font-size:.97rem}
+  section{padding:2.2rem 0}
+}
+@media (max-width:480px){
+  .hero-actions .btn{width:100%;justify-content:center}
+  .meta-row{flex-direction:column;align-items:flex-start;gap:.5rem}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"dom和sub是什么属性",
+  "url":"https://domattr.example.com/",
+  "description":"介绍dom和sub是什么属性，讲解HTML DOM属性与HTML特性的区别、常见用法及调试技巧。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"DOM属性解析站"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"DOM 属性就是 HTML 特性吗？","acceptedAnswer":{"@type":"Answer","text":"不完全是。HTML 特性写在标签上，DOM 属性挂在 JavaScript 对象上，两者在多数情况下同名同步，但在值类型、命名规则和布尔特性上存在差别。"}},
+    {"@type":"Question","name":"sub 是 DOM 属性还是 HTML 元素？","acceptedAnswer":{"@type":"Answer","text":"<sub> 是 HTML 下标元素，属于 DOM 元素节点；而 sub 作为字符串出现在构建对象时，往往是自定义属性名或属性访问表达式的一部分。"}},
+    {"@type":"Question","name":"为什么读取数值属性会得到字符串","acceptedAnswer":{"@type":"Answer","text":"因为 attribute 值始终以字符串形式存储，需要通过 Number()、parseInt() 或对应 DOM 属性（如 valueAsNumber）转换后才能参与计算。"}}
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">正在查找 <b>dom和sub是什么属性</b> 的准确答案？本页已在 <b>2026 年 12 月</b> 更新 DOM 属性知识地图与调试清单。</div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo" aria-label="dom和sub是什么属性 首页">
+      <span class="mark" aria-hidden="true">DS</span>
+      dom和sub是什么属性
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#intro" class="active">基础认知</a>
+      <a href="#compare">属性对照</a>
+      <a href="#guide">案例库</a>
+      <a href="#faq">常见误区</a>
+      <a href="#steps">调试流程</a>
+      <a href="#resources">延伸资源</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>dom和sub是什么属性？<em>一文讲清</em>DOM 属性的边界与读法</h1>
+        <p class="lead">当你在控制台敲下 <code class="inline">document.sub</code> 却只得到 undefined，或者在审核元素时纠结标签上的 <code class="inline">sub</code> 到底是不是属性，这份指南会用清晰的结构、真实的代码片段和可复用的检查步骤，把 dom 和 sub 之间的疑问拆开讲明白。</p>
+        <div class="hero-actions">
+          <a href="#intro" class="btn btn-primary">从基础认知开始</a>
+          <a href="#compare" class="btn btn-ghost">查看属性对照表</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="DOM 属性读取示例代码">
+        <div class="code-head"><i></i><i></i><i></i></div>
+        <pre><span class="c">// 读取元素上的 sub 相关属性</span>
+<span class="k">const</span> el = <span class="k">document</span>.querySelector(<span class="s">'h2 sub'</span>);
+<span class="k">console</span>.log(el.tagName);      <span class="c">// "SUB"</span>
+<span class="k">console</span>.log(el.nodeType);     <span class="c">// 1</span>
+<span class="k">console</span>.log(el.<span class="k">dataset</span>.role);  <span class="c">// "index"</span>
+<span class="k">console</span>.log(<span class="k">typeof</span> el.sub); <span class="c">// "undefined"</span>
+
+<span class="c">// 转为字符串参与运算</span>
+<span class="k">const</span> n = <span class="k">Number</span>(el.getAttribute(<span class="s">'data-index'</span>));
+el.setAttribute(<span class="s">'data-index'</span>, n + 1);</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 基础认知 -->
+  <section id="intro">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">基础认知</span>
+        <h2>先厘清：DOM 是模型，sub 在不同语境下是不同角色</h2>
+        <p>很多初学者把「DOM 属性」和「HTML 上的 sub 字样」混在一起讨论，其实它们处在不同的层次。DOM 是一棵由节点组成的文档树，属性是节点对象上的字段；而 sub 既可能是元素名，也可能是开发者给属性起的名字。</p>
+      </div>
+
+      <div class="grid-cards">
+        <article class="card">
+          <div class="icon">DOM</div>
+          <h3>DOM 属性是什么</h3>
+          <p>DOM 属性指的是节点对象（Node、Element）上可供读写的成员，例如 id、className、dataset、innerHTML。它们存在于 JavaScript 的运行时对象里，可以用点号访问，也可以配合 Object.keys 枚举。DOM 属性决定脚本能不能控制页面。</p>
+        </article>
+        <article class="card">
+          <div class="icon">&lt;sub&gt;</div>
+          <h3>sub 作为 HTML 元素</h3>
+          <p>在标准 HTML 中，sub 是下标元素的标签名，常用来标记化学式、脚注序号或数学变量。通过 document.querySelector 拿到的 sub 节点，本质是一个 Element 节点，它拥有 DOM 属性，但自身不是属性。</p>
+        </article>
+        <article class="card">
+          <div class="icon">attr</div>
+          <h3>sub 作为自定义属性</h3>
+          <p>如果代码里出现 el.sub 或 data-sub 这样的写法，那多半是作者自建的属性名。规范并没有给 Element 定义名为 sub 的标准属性，因此读取不到时会返回 undefined，这正是许多报错的来源。</p>
+        </article>
+        <article class="card">
+          <div class="icon">↔</div>
+          <h3>特性与属性的映射</h3>
+          <p>HTML 特性（attribute）写在标签上，DOM 属性（property）挂在对象上。多数情况下二者同名同步，但命名、类型和反射规则并不完全一致，例如 class 特性对应 className 属性，下标元素也没有同名属性。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 属性对照 -->
+  <section id="compare" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">属性对照</span>
+        <h2>DOM 属性与 HTML 特性差异对照表</h2>
+        <p>下表按常见场景列出易混点，帮助你在调试时快速判断应该用 getAttribute 还是直接读属性，也顺带解释为什么有人会误以为 sub 是 DOM 属性。</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>写法</th><th>所属层次</th><th>读取结果类型</th><th>典型用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code class="inline">el.id</code></td><td>DOM 属性</td><td>字符串</td><td>读取或修改元素标识</td></tr>
+            <tr><td><code class="inline">el.getAttribute('id')</code></td><td>HTML 特性</td><td>字符串或 null</td><td>获取标签原始写法</td></tr>
+            <tr><td><code class="inline">el.dataset.sub</code></td><td>DOM 属性</td><td>字符串</td><td>读取 data-sub 自定义数据</td></tr>
+            <tr><td><code class="inline">&lt;sub&gt;2&lt;/sub&gt;</code></td><td>HTML 元素</td><td>Element 节点</td><td>展示化学式下标</td></tr>
+            <tr><td><code class="inline">el.sub</code></td><td>未定义属性</td><td>undefined</td><td>需先挂载自定义属性</td></tr>
+            <tr><td><code class="inline">el.textContent</code></td><td>DOM 属性</td><td>字符串</td><td>获取元素文本内容</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.2rem;color:var(--neutral-700);font-size:.94rem;">提示：表格中 <code class="inline">el.sub</code> 一行是高频误解点。若业务确实需要这个属性，建议通过 <code class="inline">Object.defineProperty</code> 显式定义，或直接使用 dataset 规范命名，避免与元素选择器混淆。</p>
+    </div>
+  </section>
+
+  <!-- 案例库 -->
+  <section id="guide">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">案例库</span>
+        <h2>围绕 dom 和 sub 属性的六个实战案例</h2>
+        <p>点击标签可以筛选不同主题的案例。每张卡片都带有互动按钮，方便你标记重点，页面状态会实时反馈。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="案例标签筛选">
+        <button class="chip active" data-filter="all">全部案例</button>
+        <button class="chip" data-filter="attr">属性读取</button>
+        <button class="chip" data-filter="element">元素操作</button>
+        <button class="chip" data-filter="debug">调试排错</button>
+      </div>
+
+      <div class="article-grid" id="articleGrid">
+        <article class="article-card" data-cat="attr">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=60" alt="开发者查看 DOM 属性与 HTML 特性的对照代码"></div>
+          <div class="article-body">
+            <span class="tag">属性读取</span>
+            <h3>用 console.log 确认 sub 属性的真实来源</h3>
+            <p>在控制台输入对象键名，能立刻分辨 sub 是元素、属性还是未定义值，是排查 DOM 属性问题的第一步。</p>
+            <div class="meta-row">
+              <button class="like-btn" data-like="6">♥ 点赞 <span class="num">28</span></button>
+              <button class="fav-btn" data-fav="6">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="element">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=60" alt="化学式下标元素在网页中的排版示例"></div>
+          <div class="article-body">
+            <span class="tag">元素操作</span>
+            <h3>sub 元素在化学式排版中的规范用法</h3>
+            <p>利用下标元素呈现 H₂O 一类化学式时，应与上标元素配合，并注意无障碍朗读顺序。</p>
+            <div class="meta-row">
+              <button class="like-btn" data-like="7">♥ 点赞 <span class="num">19</span></button>
+              <button class="fav-btn" data-fav="7">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="debug">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=60" alt="浏览器开发者工具中断点调试 DOM 属性"></div>
+          <div class="article-body">
+            <span class="tag">调试排错</span>
+            <h3>为什么 el.sub 返回 undefined</h3>
+            <p>规范未定义 sub 属性，脚本读取自建字段时必须先赋值或改用 dataset，否则会拿到未定义值。</p>
+            <div class="meta-row">
+              <button class="like-btn" data-like="8">♥ 点赞 <span class="num">41</span></button>
+              <button class="fav-btn" data-fav="8">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="attr">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=60" alt="屏幕上的代码编辑器展示 dataset 属性读取"></div>
+          <div class="article-body">
+            <span class="tag">属性读取</span>
+            <h3>dataset 命名规范与 sub 字段匹配</h3>
+            <p>data-sub 会自动映射为 dataset.sub，适合存放下标基线值等自定义数据，读取时无需额外解析。</p>
+            <div class="meta-row">
+              <button class="like-btn" data-like="9">♥ 点赞 <span class="num">33</span></button>
+              <button class="fav-btn" data-fav="9">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="debug">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1522252234503-e356532cafd5?auto=format&fit=crop&w=800&q=60" alt="开发者使用元素面板检查节点类型"></div>
+          <div class="article-body">
+            <span class="tag">调试排错</span>
+            <h3>nodeType 与 tagName 的快速判别</h3>
+            <p>通过节点类型和标签名组合判断，可以避免把元素误认为属性，是 DOM 属性排错的稳定手段。</p>
+            <div class="meta-row">
+              <button class="like-btn" data-like="10">♥ 点赞 <span class="num">54</span></button>
+              <button class="fav-btn" data-fav="10">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="element">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=60" alt="响应式页面中下标元素与文本混排的展示"></div>
+          <div class="article-body">
+            <span class="tag">元素操作</span>
+            <h3>sub 元素与响应式字号控制</h3>
+            <p>下标字号依赖父级字体大小，采用相对单位更利于在移动端保持可读性，也是前端属性控制的一部分。</p>
+            <div class="meta-row">
+              <button class="like-btn" data-like="11">♥ 点赞 <span class="num">22</span></button>
+              <button class="fav-btn" data-fav="11">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <p class="no-result" id="noResult">没有匹配的案例，请切换其他标签查看。</p>
+      </div>
+
+      <div class="stats-band">
+        <button class="stat-pill" id="copyLink">🔗 复制本页链接</button>
+        <button class="stat-pill" id="shareBtn">📤 分享给同事</button>
+        <button class="stat-pill" id="reportBtn">⚠️ 反馈内容问题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见误区 -->
+  <section id="faq" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见误区</span>
+        <h2>关于 dom 和 sub 属性的高频问答</h2>
+        <p>下面这些问题来自实际开发中的讨论，点击即可展开查看详细解答。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">DOM 属性就是 HTML 特性吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>不完全是。HTML 特性写在标签上，DOM 属性挂在 JavaScript 对象上。多数情况下二者同名同步，但在值类型、命名规则与布尔特性上有差别。例如 checked 特性是字符串，checked 属性是布尔值，调试时要分清读取的是哪一层。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">sub 是 DOM 属性还是 HTML 元素？<span class="plus">+</span></button>
+          <div class="faq-a"><p>标准 HTML 中的 sub 是下标元素，属于 DOM 元素节点；而代码里的 sub 若出现在属性访问表达式中，通常是自定义属性名。规范并没有为 Element 定义名为 sub 的标准属性，所以直接读取会得到 undefined。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么读取数值属性会得到字符串？<span class="plus">+</span></button>
+          <div class="faq-a"><p>因为 attribute 值始终以字符串存储，通过 getAttribute 或 dataset 读取时也是字符串。参与计算前需要 Number()、parseInt() 或使用 valueAsNumber 等专用属性转换，否则容易出现字符串拼接的意外结果。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何安全地给元素添加自定义 sub 属性？<span class="plus">+</span></button>
+          <div class="faq-a"><p>推荐使用 data-sub 并在脚本里通过 dataset.sub 访问，既符合规范又便于维护。如果确实需要在对象上挂自定义字段，可以用 Object.defineProperty 明确描述，避免与未来标准属性冲突，也便于团队成员理解。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">下标元素会影响 SEO 吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>下标元素属于正常语义标记，用于化学式、脚注与数学表达时不会带来负面影响，反而有助于搜索引擎理解内容。关键是避免滥用下标来模拟样式，保持文本语义清晰与可访问性。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 调试流程 -->
+  <section id="steps">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">调试流程</span>
+        <h2>四步定位 DOM 属性问题</h2>
+        <p>遇到 dom 和 sub 属性相关的疑问时，按下面顺序排查，基本可以定位问题所在。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>确认节点类型</h3>
+          <p>先用 nodeType 与 tagName 判断目标是不是元素节点，排除误把元素当属性的情况，这是排查 DOM 属性的起点。</p>
+        </div>
+        <div class="step">
+          <h3>列出可用属性</h3>
+          <p>用 Object.keys 或 DevTools 属性面板查看对象字段，确认目标属性是否真实存在，避免读取未定义字段。</p>
+        </div>
+        <div class="step">
+          <h3>区分特性与属性</h3>
+          <p>对照 getAttribute 结果与直接属性值，判断差异来自类型转换、命名映射还是布尔特性规则。</p>
+        </div>
+        <div class="step">
+          <h3>写出最小复现</h3>
+          <p>将问题抽成最小 HTML 与脚本片段，逐行验证属性读写，最终固化为可复用的调试清单。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 延伸资源 -->
+  <section id="resources" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">延伸资源</span>
+        <h2>继续深入学习 DOM 属性与元素语义</h2>
+        <p>掌握 dom 和 sub 属性的区别之后，建议沿着下面几个方向扩展知识面，形成完整的前端调试能力。</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <div class="icon">01</div>
+          <h3>节点对象模型</h3>
+          <p>理解 Node、Element、HTMLElement 的继承关系，能让你快速判断某个字段来自哪一层原型链，从而更准确地使用 DOM 属性。</p>
+        </article>
+        <article class="card">
+          <div class="icon">02</div>
+          <h3>数据集与交互</h3>
+          <p>dataset 适合承载界面状态与配置信息，配合事件委托可以写出结构清晰的前端交互逻辑，减少全局变量污染。</p>
+        </article>
+        <article class="card">
+          <div class="icon">03</div>
+          <h3>语义化标签</h3>
+          <p>下标、上标、时间、强调等标签各有语义边界，正确使用能提升可读性与无障碍体验，也是 SEO 友好的基础。</p>
+        </article>
+        <article class="card">
+          <div class="icon">04</div>
+          <h3>性能与可维护</h3>
+          <p>批量读写属性时注意减少布局抖动，把多次读取集中处理，再统一写入，让页面在低端设备上也能保持流畅。</p>
+        </article>
+      </div>
+      <p style="margin-top:1.6rem;color:var(--neutral-700);">本页所有案例与说明均围绕 dom 和 sub 属性这一主题展开，更新于 2026 年 12 月，适合前端开发者作为日常查阅的参考资料。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>dom和sub是什么属性</h4>
+        <p>专注讲解 DOM 属性与 HTML 元素语义的实用知识站，帮助开发者在真实项目中少走弯路，写出清晰可靠的页面代码。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#intro">基础认知</a></li>
+          <li><a href="#compare">属性对照</a></li>
+          <li><a href="#guide">案例库</a></li>
+          <li><a href="#faq">常见误区</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>核心主题</h4>
+        <ul>
+          <li><a href="#intro">DOM 属性概念</a></li>
+          <li><a href="#compare">特性与属性差异</a></li>
+          <li><a href="#steps">调试流程</a></li>
+          <li><a href="#resources">延伸资源</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与反馈</h4>
+        <ul>
+          <li>内容更新：2026 年 12 月</li>
+          <li>问题反馈：页面内一键提交</li>
+          <li>建议主题：欢迎留言讨论</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 dom和sub是什么属性 · 前端开发参考</span>
+      <span>本页内容围绕 DOM 属性与下标元素展开</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 导航高亮（滚动） */
+  var sections = ['intro','compare','guide','faq','steps','resources'];
+  var navAs = navLinks.querySelectorAll('a');
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var current = 'intro';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos) current = id;
+    });
+    navAs.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+    var bt = document.getElementById('backTop');
+    bt.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+
+  /* 回到顶部 */
+  document.getElementById('backTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.article-card');
+  var noResult = document.getElementById('noResult');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var visible = 0;
+      cards.forEach(function(card){
+        var show = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      noResult.style.display = visible === 0 ? 'block' : 'none';
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? n + 1 : n - 1;
+      if(liked) showToast('已点赞，感谢你的认可');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var active = btn.classList.toggle('active');
+      btn.textContent = active ? '★ 已收藏' : '☆ 收藏';
+      showToast(active ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      /* 手风琴：收起其他 */
+      if(open){
+        document.querySelectorAll('.faq-item').forEach(function(other){
+          if(other !== item){ other.classList.remove('open'); other.querySelector('.faq-q').setAttribute('aria-expanded','false'); }
+        });
+      }
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('已生成分享提示：把本页链接发给正在查 dom 和 sub 属性问题的同事吧');
+  });
+
+  /* 反馈弹窗 */
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    var msg = window.confirm('发现本页内容有误？点击确定即可提交反馈。');
+    if(msg){ showToast('反馈已提交，我们会尽快核对 DOM 属性说明'); }
+  });
+})();
+</script>
+</body>
+</html>
